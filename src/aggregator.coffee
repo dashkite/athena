@@ -31,7 +31,7 @@ check = deferrable ([ item, rest... ], context ) ->
     false
   else if item?
     index = context.index++
-    if (! context.seen.has index)
+    if ( !context.seen.has index )
       target = { item, state: context.state }
       evaluate target, context.closure, ( passed ) ->
         if passed
@@ -47,7 +47,7 @@ check = deferrable ([ item, rest... ], context ) ->
 process = deferrable ([ item, rest... ], context ) ->
   if item?
     index = context.index++
-    if (! context.seen.has index)
+    if ( !context.seen.has index )
       target = { item, state: context.state }
       evaluate target, context.closure, ( passed ) ->
         if passed
@@ -79,11 +79,11 @@ class Aggregator
     ( Generic.make "Aggregator::action" )
 
       # expands an iterative action into a has-targets condition and engine rule
-      .define [ Object ], ({ name, run, when: _when = [] }) ->
+      .define [ Object ], ({ name, run, when: _when = []}) ->
         selector = @selector
 
         local = @conditions.closure _when
-        parent = 
+        parent =
           @parent.conditions
             .closure _when
             .map ( entry ) -> entry.name

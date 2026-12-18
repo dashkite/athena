@@ -48,7 +48,7 @@ class Conditions
 
       if ( entry = @registry[ truename ])?
         condition = ( @lookup name )
-        if condition? && (!( seen.has condition.truename ))
+        if condition? && ( !( seen.has condition.truename ))
           seen.add condition.truename
           if ( entry.when?.length > 0 )
             cat result, ( @closure entry.when, seen )
@@ -56,7 +56,7 @@ class Conditions
             result.some ( item ) ->
               ( item.name == condition.name ) ||
                 ( item.truename == condition.truename )
-          if (! exists)
+          if ( !exists )
             result.push condition
     result
 

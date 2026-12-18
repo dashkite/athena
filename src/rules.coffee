@@ -8,7 +8,7 @@ Rules =
     clone: structuredClone
 
   make: ( options ) ->
-    { 
+    {
       Rules.defaults...
       options...
       rules: {}
@@ -18,7 +18,7 @@ Rules =
   register: ( engine, rules ) ->
     do ({ name, conditions, action, condition } = {}) ->
       for name, conditions of rules
-        engine.rules[ name ] = 
+        engine.rules[ name ] =
           if ( action = engine.actions[ name ])?
             { name, when: conditions, run: action }
           else if ( condition = ( engine.conditions.lookup name ))?

@@ -9,7 +9,7 @@ import Aggregator from "./aggregator.js"
 
 class Athena
 
-  @make: ( options = {} ) -> 
+  @make: ( options = {}) ->
     instance = new @
     instance.engine = Rules.make options
     instance.conditions = new Conditions()
@@ -66,7 +66,7 @@ class Athena
 
       .define [ isDefined, isIterable ], ( state, delegator ) ->
         ( AsyncEvaluator.make @engine, state ).start delegator
-        
+
       .define [ isDefined, hasEvaluator ], ( state, options ) ->
         ( options.evaluator.make @engine, state ).start options.delegator
 
@@ -87,10 +87,10 @@ class Athena
     ( Generic.make "Athena::run" )
       .define [ isDefined ], ( state ) ->
         ( AsyncEvaluator.make @engine, state ).run()
-        
+
       .define [ isDefined, hasEvaluator ], ( state, options ) ->
         ( options.evaluator.make @engine, state ).run()
-        
+
       .define [ isDefined, isSync ], ( state, options ) ->
         ( SyncEvaluator.make @engine, state ).run()
 

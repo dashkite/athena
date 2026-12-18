@@ -38,7 +38,7 @@ do ->
         engine = Athena.make()
           .condition([ "placed", -> @state == "placed" ])
           .condition([ "paid", -> @paid == true ])
-          .action([ "pay", [ "placed" ], -> 
+          .action([ "pay", [ "placed" ], ->
             @paid = true
             @state = "processing"
           ])
@@ -63,11 +63,11 @@ do ->
         engine1 = Athena.make()
           .condition([ "a", -> @a ])
           .action([ "b", [ "a" ], -> @b = true ])
-        
+
         engine2 = Athena.make()
           .condition([ "b", -> @b ])
           .action([ "c", [ "b" ], -> @c = true ])
-        
+
         result = await resolveAsync engine2.start input, {
           delegator: engine1.start input
         }
@@ -100,7 +100,7 @@ do ->
         engine = Athena.make()
           .condition([ "placed", -> @state == "placed" ])
           .condition([ "paid", -> @paid == true ])
-          .action([ "pay", [ "placed" ], -> 
+          .action([ "pay", [ "placed" ], ->
             @paid = true
             @state = "processing"
           ])
@@ -125,11 +125,11 @@ do ->
         engine1 = Athena.make()
           .condition([ "a", -> @a ])
           .action([ "b", [ "a" ], -> @b = true ])
-        
+
         engine2 = Athena.make()
           .condition([ "b", -> @b ])
           .action([ "c", [ "b" ], -> @c = true ])
-        
+
         delegator = engine1.start input, AsyncEvaluator
         result =
           await resolveAsync engine2.start input, AsyncEvaluator, delegator
@@ -162,7 +162,7 @@ do ->
         engine = Athena.make()
           .condition([ "placed", -> @state == "placed" ])
           .condition([ "paid", -> @paid == true ])
-          .action([ "pay", [ "placed" ], -> 
+          .action([ "pay", [ "placed" ], ->
             @paid = true
             @state = "processing"
           ])
@@ -187,11 +187,11 @@ do ->
         engine1 = Athena.make()
           .condition([ "a", -> @a ])
           .action([ "b", [ "a" ], -> @b = true ])
-        
+
         engine2 = Athena.make()
           .condition([ "b", -> @b ])
           .action([ "c", [ "b" ], -> @c = true ])
-        
+
         # Sequentially run mutating engines
         state1 = engine1.run input, SyncEvaluator
         state2 = engine2.run state1, SyncEvaluator
@@ -231,7 +231,7 @@ do ->
         engine = Athena.make()
           .condition([ "placed", -> Promise.resolve @state == "placed" ])
           .condition([ "paid", -> Promise.resolve @paid == true ])
-          .action([ "pay", [ "placed" ], -> 
+          .action([ "pay", [ "placed" ], ->
             Promise.resolve().then =>
               @paid = true
               @state = "processing"
@@ -258,11 +258,11 @@ do ->
         engine1 = Athena.make()
           .condition([ "a", -> Promise.resolve @a ])
           .action([ "b", [ "a" ], -> Promise.resolve().then => @b = true ])
-        
+
         engine2 = Athena.make()
           .condition([ "b", -> Promise.resolve @b ])
           .action([ "c", [ "b" ], -> Promise.resolve().then => @c = true ])
-        
+
         state1 = await engine1.run input
         state2 = await engine2.run state1
         assert.equal true, state2.c
@@ -301,7 +301,7 @@ do ->
         engine = Athena.make()
           .condition([ "placed", -> Promise.resolve @state == "placed" ])
           .condition([ "paid", -> Promise.resolve @paid == true ])
-          .action([ "pay", [ "placed" ], -> 
+          .action([ "pay", [ "placed" ], ->
             Promise.resolve().then =>
               @paid = true
               @state = "processing"
@@ -328,11 +328,11 @@ do ->
         engine1 = Athena.make()
           .condition([ "a", -> Promise.resolve @a ])
           .action([ "b", [ "a" ], -> Promise.resolve().then => @b = true ])
-        
+
         engine2 = Athena.make()
           .condition([ "b", -> Promise.resolve @b ])
           .action([ "c", [ "b" ], -> Promise.resolve().then => @c = true ])
-        
+
         state1 = await engine1.run input, AsyncEvaluator
         state2 = await engine2.run state1, AsyncEvaluator
         assert.equal true, state2.c
@@ -346,7 +346,7 @@ do ->
             { id: 2, text: "beta" }
           ]
           outbox: []
-        
+
         engine = Athena.make()
           .each(-> @inbox)
             .action [
@@ -360,8 +360,8 @@ do ->
 
         result = engine.run input, mode: "sync"
         assert.equal 2, result.outbox.length
-        assert.equal "ALPHA", result.outbox[0].transformed
-        assert.equal "BETA", result.outbox[1].transformed
+        assert.equal "ALPHA", result.outbox[ 0 ].transformed
+        assert.equal "BETA", result.outbox[ 1 ].transformed
 
       test "defining multiple chained actions on a single aggregator", ->
         input =
@@ -388,11 +388,11 @@ do ->
 
         result = engine.run input, mode: "sync"
         assert.equal 2, result.forward.length
-        assert.equal 1, result.forward[0]
-        assert.equal 2, result.forward[1]
+        assert.equal 1, result.forward[ 0 ]
+        assert.equal 2, result.forward[ 1 ]
         assert.equal 2, result.reverse.length
-        assert.equal 2, result.reverse[0]
-        assert.equal 1, result.reverse[1]
+        assert.equal 2, result.reverse[ 0 ]
+        assert.equal 1, result.reverse[ 1 ]
 
       test "combining global state conditions and local item conditions", ->
         input =
@@ -429,8 +429,8 @@ do ->
         # Item 'b' ($40) is not affordable ($40 > $20)
         # Item 'c' ($20) approved -> budget remaining becomes $0
         assert.equal 2, result.order.length
-        assert.equal "a", result.order[0].id
-        assert.equal "c", result.order[1].id
+        assert.equal "a", result.order[ 0 ].id
+        assert.equal "c", result.order[ 1 ].id
         assert.equal 0, result.remainingBudget
 
       test "negated local item conditions", ->
@@ -454,7 +454,7 @@ do ->
 
         result = engine.run input, mode: "sync"
         assert.equal 1, result.approved.length
-        assert.equal 2, result.approved[0]
+        assert.equal 2, result.approved[ 0 ]
 
       test "async conditions in engine and aggregator", ->
         input =
@@ -467,7 +467,7 @@ do ->
           order: []
 
         engine = Athena.make()
-          .condition([ "store-open", -> Promise.resolve(@isOpen) ])
+          .condition([ "store-open", -> Promise.resolve(@isOpen)])
 
           .each(-> @cart)
             .condition [
@@ -485,7 +485,7 @@ do ->
 
         result = await engine.run input
         assert.equal 1, result.order.length
-        assert.equal "a", result.order[0].id
+        assert.equal "a", result.order[ 0 ].id
         assert.equal 20, result.remainingBudget
     ]
   ]

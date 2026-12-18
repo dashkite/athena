@@ -21,7 +21,7 @@ class SyncEvaluator extends Evaluator
       saved = @state
       @state = @engine.clone @state
       for rule in Object.values @engine.rules
-        if (! rule.run?)
+        if ( !rule.run? )
           continue
         if @if rule
           @then rule
@@ -46,7 +46,7 @@ class SyncEvaluator extends Evaluator
         for rule in rules
           yield { name: "rule", rule: rule.name, state: evaluator.state }
           evaluator.then rule
-        changed = (!( evaluator.engine.equal saved, evaluator.state ))
+        changed = ( !( evaluator.engine.equal saved, evaluator.state ))
         if changed
           yield { name: "change", state: evaluator.state }
         else
@@ -62,7 +62,7 @@ class AsyncEvaluator extends Evaluator
     closure = ( rule.conditions ? @engine.conditions ).closure rule.when
     passed = true
     for entry in closure
-      if (!( await entry.predicate.call @state, @state ))
+      if ( !( await entry.predicate.call @state, @state ))
         passed = false
         break
     passed
@@ -78,7 +78,7 @@ class AsyncEvaluator extends Evaluator
       @state = await @engine.clone @state
       rules = Object.values @engine.rules
       for rule in rules
-        if (! rule.run?)
+        if ( !rule.run? )
           continue
         passed = await @if rule
         if passed
@@ -106,7 +106,7 @@ class AsyncEvaluator extends Evaluator
         for rule in rules
           yield { name: "rule", rule: rule.name, state: evaluator.state }
           await evaluator.then rule
-        changed = (!( await evaluator.engine.equal saved, evaluator.state ))
+        changed = ( !( await evaluator.engine.equal saved, evaluator.state ))
         if changed
           yield { name: "change", state: evaluator.state }
         else

@@ -13,7 +13,7 @@ deferrable = ( fn ) ->
       handler.call @, result
 
 # OOP-friendly negate
-negate = ( predicate ) -> 
+negate = ( predicate ) ->
   wrapped = deferrable predicate
   ( args... ) ->
     wrapped.call @, args..., ( result ) -> !result
@@ -35,11 +35,11 @@ isSync = ( value ) ->
 
 isAsync = ( value ) ->
   isObject = ( value?.constructor == Object )
-  isAsyncMode = (! value.mode? || value.mode in [ "async", "asynchronous" ])
+  isAsyncMode = ( !value.mode? || value.mode in [ "async", "asynchronous" ])
   isObject && isAsyncMode
 
 isIterable = ( value ) ->
-  value?[Symbol.iterator]? || value?[Symbol.asyncIterator]?
+  value?[ Symbol.iterator ]? || value?[ Symbol.asyncIterator ]?
 
 export {
   arity
